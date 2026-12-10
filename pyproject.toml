@@ -1,0 +1,9 @@
+[project]
+name = "pagehold"
+version = "0.1.0"
+description = "Inference workspace page reservation workbench"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pagehold = "pagehold.__main__:main"

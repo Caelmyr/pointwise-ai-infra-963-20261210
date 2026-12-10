@@ -1,0 +1,59 @@
+{"op": "machine", "body": {"machine": "station-7", "ranks": [{"rank": "east", "pages": 8, "base": 2, "page_bytes": 16}, {"rank": "west", "pages": 8, "base": 2, "page_bytes": 16}], "host": {"pages": 2, "copy_bytes_per_tick": 16}}}
+{"op": "request", "body": {"request": "routine-4", "machine": "station-7", "rank": "east", "arrive": 4, "deadline": 7, "max_host_copy": 16, "values": [2, 4, 8, 16], "model": {"gain": 3, "bias": 1, "clamp_low": -1024, "clamp_high": 1024}}}
+{"op": "request", "body": {"request": "probe-4", "machine": "station-7", "rank": "east", "arrive": 4, "deadline": 7, "max_host_copy": 16, "values": [2, 4, 8, 16], "model": {"gain": 3, "bias": 1, "clamp_low": -1024, "clamp_high": 1024}}}
+{"op": "window", "body": {"window": "obs-a", "machine": "station-7", "begin": 0, "end": 8}}
+{"op": "anchor", "body": {"window": "obs-a", "rank": "east", "idle": 40, "probe": "probe-0"}}
+{"op": "host", "body": {"window": "obs-a", "rank": "east", "buffer": "tile-u", "pages": 3, "enter": 0, "expected_free": 4}}
+{"op": "fence", "body": {"window": "obs-a", "rank": "east", "buffer": "tile-u", "completed": 4, "queue": "stream-0"}}
+{"op": "host", "body": {"window": "obs-a", "rank": "east", "buffer": "tile-v", "pages": 1, "enter": 0, "expected_free": 6}}
+{"op": "fence", "body": {"window": "obs-a", "rank": "east", "buffer": "tile-v", "completed": 6, "queue": "stream-0"}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 0, "count": 44}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 1, "count": 44}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 2, "count": 44}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 3, "count": 44}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 4, "count": 41}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 5, "count": 41}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 6, "count": 40}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "east", "tick": 7, "count": 40}}
+{"op": "anchor", "body": {"window": "obs-a", "rank": "west", "idle": 70, "probe": "probe-1"}}
+{"op": "host", "body": {"window": "obs-a", "rank": "west", "buffer": "tile-u", "pages": 1, "enter": 0, "expected_free": 4}}
+{"op": "fence", "body": {"window": "obs-a", "rank": "west", "buffer": "tile-u", "completed": 4, "queue": "stream-0"}}
+{"op": "host", "body": {"window": "obs-a", "rank": "west", "buffer": "tile-v", "pages": 3, "enter": 0, "expected_free": 6}}
+{"op": "fence", "body": {"window": "obs-a", "rank": "west", "buffer": "tile-v", "completed": 6, "queue": "stream-0"}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 0, "count": 74}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 1, "count": 74}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 2, "count": 74}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 3, "count": 74}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 4, "count": 73}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 5, "count": 73}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 6, "count": 70}}
+{"op": "sample", "body": {"window": "obs-a", "rank": "west", "tick": 7, "count": 70}}
+{"op": "seal", "body": {"window": "obs-a"}}
+{"op": "window", "body": {"window": "obs-b", "machine": "station-7", "begin": 0, "end": 8}}
+{"op": "anchor", "body": {"window": "obs-b", "rank": "east", "idle": 40, "probe": "probe-0"}}
+{"op": "host", "body": {"window": "obs-b", "rank": "east", "buffer": "tile-u", "pages": 3, "enter": 0, "expected_free": 4}}
+{"op": "fence", "body": {"window": "obs-b", "rank": "east", "buffer": "tile-u", "completed": 6, "queue": "stream-0"}}
+{"op": "host", "body": {"window": "obs-b", "rank": "east", "buffer": "tile-v", "pages": 1, "enter": 0, "expected_free": 6}}
+{"op": "fence", "body": {"window": "obs-b", "rank": "east", "buffer": "tile-v", "completed": 4, "queue": "stream-0"}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 0, "count": 44}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 1, "count": 44}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 2, "count": 44}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 3, "count": 44}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 4, "count": 43}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 5, "count": 43}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 6, "count": 40}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "east", "tick": 7, "count": 40}}
+{"op": "anchor", "body": {"window": "obs-b", "rank": "west", "idle": 70, "probe": "probe-1"}}
+{"op": "host", "body": {"window": "obs-b", "rank": "west", "buffer": "tile-u", "pages": 1, "enter": 0, "expected_free": 4}}
+{"op": "fence", "body": {"window": "obs-b", "rank": "west", "buffer": "tile-u", "completed": 6, "queue": "stream-0"}}
+{"op": "host", "body": {"window": "obs-b", "rank": "west", "buffer": "tile-v", "pages": 3, "enter": 0, "expected_free": 6}}
+{"op": "fence", "body": {"window": "obs-b", "rank": "west", "buffer": "tile-v", "completed": 4, "queue": "stream-0"}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 0, "count": 74}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 1, "count": 74}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 2, "count": 74}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 3, "count": 74}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 4, "count": 71}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 5, "count": 71}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 6, "count": 70}}
+{"op": "sample", "body": {"window": "obs-b", "rank": "west", "tick": 7, "count": 70}}
+{"op": "seal", "body": {"window": "obs-b"}}

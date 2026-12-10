@@ -1,0 +1,9 @@
+{
+  "machine": "station-7",
+  "rank": "east",
+  "lease": "trace-capture-9",
+  "pages": 3,
+  "starts": 4,
+  "ends": 8,
+  "owner": "profiler"
+}
