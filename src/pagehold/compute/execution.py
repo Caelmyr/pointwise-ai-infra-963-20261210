@@ -1,6 +1,7 @@
 """Manual worker launch and immutable execution/output proof."""
 import hashlib
 from ..control import get_plan
+from ..journal import get_window
 from ..memory import WORD, packet_regions
 from ..storage import Problem, fingerprint, key, object_fields
 from ..topology import get_machine, rank_at, get_request
@@ -22,6 +23,27 @@ def run(tx, payload):
     quote = plan['quote']
     if quote['layout']['gpu'] > quote['free_gpu']:
         raise Problem('manual workspace does not fit recorded headroom')
+    # Physical-page gate across the reconciled capture evidence and live
+    # bypass leases.  This is the last boundary before a run exists: no entry
+    # may produce a successful run that exceeds the fixed rank's pages.  The
+    # review/admission layer persists held/waiting replies before this point.
+    from ..admission.timeline import build_view, check_arrangement
+    window = get_window(tx, plan['window'])
+    arena = build_view(tx, request, node, rank, window)
+    gated = {'tick': quote['start'], 'gpu_rows': quote['layout']['gpu'],
+             'host_rows': quote['layout']['host'],
+             'copy_bytes': quote['layout']['host_copy_bytes'],
+             'copy_ticks': quote['layout']['ticks'], 'ready_at': quote['ready_at']}
+    capacity = check_arrangement(arena, gated, include_leases=True)
+    if not capacity['fits']:
+        overflow = next(row for row in capacity['per_tick'] if not row['fits'])
+        raise Problem(
+            f"plan {plan['plan']} exceeds physical pages on rank {plan['rank']} at tick "
+            f"{overflow['tick']}: required {overflow['required_total_pages']} > "
+            f"{overflow['physical_pages']} (resident base {overflow['resident_base_pages']} + "
+            f"GPU workspace {overflow['gpu_workspace_pages']} + capture buffers "
+            f"{overflow['window_buffer_pages']} + live leases {overflow['live_lease_pages']}); "
+            'use review/admission to choose a compliant split or wait')
     operation = projection.evaluate(request, quote['layout']['gpu'], rank['page_bytes'])
     result = {'run': run_id, 'plan': plan['plan'], 'request': request['request'],
               'rank': plan['rank'], 'worker': worker, 'start': quote['start'], 'ready_at': quote['ready_at'],

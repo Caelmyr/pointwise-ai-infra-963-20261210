@@ -1,4 +1,11 @@
 """Route the CLI and loopback HTTP through the same durable operations."""
+from .admission.review import capacity_view as admission_capacity_view
+from .admission.review import review as admission_review
+from .admission.service import admit as admission_admit
+from .admission.service import launch_plan as admission_launch
+from .admission.service import list_for as admission_list_for
+from .admission.service import request_status as admission_request_status
+from .admission.service import show as admission_show
 from .compute import execution
 from .control import calendar, estimates, manual
 from .egress import acks, delivery, readback
@@ -14,6 +21,7 @@ MUTATIONS = {
     'seal': captures.freeze, 'plan': manual.submit, 'outside-lease': foreign.add,
     'retire-lease': foreign.close, 'launch': execution.run, 'publish': delivery.issue,
     'pull': readback.pull, 'ack': acks.accept, 'trace-report': batch.receive,
+    'admit': admission_admit, 'admission-launch': admission_launch,
 }
 
 QUERIES = {
@@ -33,6 +41,9 @@ QUERIES = {
     'capture-sources': captures.compare_sources, 'clip-span': timings.describe_span,
     'layout-bytes': eligibility.layout_bytes, 'host-idle': calendar.idle_spans,
     'outside-at': foreign.seen_at, 'service-report': acks.service_report,
+    'review': admission_review, 'capacity-view': admission_capacity_view,
+    'admission': admission_show, 'admissions': admission_list_for,
+    'request-status': admission_request_status,
 }
 
 

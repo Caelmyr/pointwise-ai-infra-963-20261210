@@ -7,6 +7,7 @@ from .bundle import lines
 from .exercises import bench, fuzz
 from .httpd import server
 from .ops import MUTATIONS, QUERIES, import_trace, invoke
+from .repro import run_repro
 from .scenarios import SAMPLE, demo, read_trace
 from .storage import Store
 
@@ -33,6 +34,8 @@ def parser():
     random = commands.add_parser('fuzz')
     random.add_argument('--cases', type=int, default=1000)
     random.add_argument('--seed', type=int, default=1381)
+    reproduce = commands.add_parser('repro', help='run the offline obs-a/obs-b and probe-4 acceptance reproduction')
+    reproduce.add_argument('--workdir', default=os.environ.get('PAGEHOLD_REPRO_DIR', 'state/repro'))
     return cli
 
 
@@ -41,6 +44,8 @@ def execute(opts):
         return bench(opts.size, opts.rounds)
     if opts.command == 'fuzz':
         return fuzz(opts.cases, opts.seed)
+    if opts.command == 'repro':
+        return run_repro(opts.workdir)
     store = Store(opts.db)
     if opts.command == 'demo':
         return demo(store, opts.trace)
